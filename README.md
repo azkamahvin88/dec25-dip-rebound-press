@@ -4,11 +4,17 @@
 
 A deterministic pump.fun paper-trading bot for the make.fun replay harness
 (`agent-fun/replay/v2`). It never snipes launches: it waits for a coin that
-has already proven it can pull a crowd, buys only after a real dip below the
-peak while fresh buy flow from many distinct buyers is returning, presses in
-small clips while that flow persists, banks slices at staged multiples, and
-recycles capital with a trailing stop, a hard stop, a flow-flip exit and a
-time stop. At most five positions are held at once.
+has already proven it can pull a crowd and is still trading near its peak,
+buys only while fresh buy flow from many distinct buyers is returning
+without a vertical chase, presses in clips while that flow persists, banks
+most of a position at the first real multiple, and recycles capital with a
+trailing stop, a hard stop, a flow-flip exit and a time stop. At most five
+positions are held at once.
+
+Dev-window grade (local, process driver): net PnL +0.264 SOL, 226 fills
+over 26 coins, 32 round trips, win rate 43.75%, max drawdown 14.59%,
+guardrails met. That is a small positive on one frozen window, not a
+promise about the final window.
 
 No clock, no randomness, no network, no files: the same event stream always
 produces the same action log.
